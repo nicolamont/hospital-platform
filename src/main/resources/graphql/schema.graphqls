@@ -1,0 +1,37 @@
+type Query {
+  medicalRecord(id: ID!): MedicalRecord
+}
+
+type MedicalRecord {
+  id: ID!
+  patient: Patient!
+  diagnoses: [Diagnosis!]!
+  prescriptions: [Prescription!]!
+  examResults: [ExamResult!]!
+}
+
+type Patient {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  taxCode: String!
+}
+
+type Diagnosis {
+  id: ID!
+  description: String!
+}
+
+type Prescription {
+  id: ID!
+  medication: String!
+  dosage: String!
+  instructions: String!
+}
+
+type ExamResult {
+  id: ID!
+  examType: String!
+  result: String!
+  performedAt: String!
+}
