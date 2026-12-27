@@ -119,7 +119,7 @@ class AppointmentControllerTest {
         .perform(
             patch("/api/v1/appointments/1/status")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""{"status":"CONFIRMED"}"""))
+                .content("{\"status\":\"CONFIRMED\"}"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.status").value("CONFIRMED"));
   }
@@ -130,7 +130,7 @@ class AppointmentControllerTest {
         .perform(
             patch("/api/v1/appointments/1/status")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("""{"status":null}"""))
+                .content("{\"status\":null}"))
         .andExpect(status().isBadRequest());
   }
 
